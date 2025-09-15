@@ -235,7 +235,11 @@ function App() {
       <div className="content">
         <p className="title">MonoMorph</p>
         <div className="button-group">
-          <label className="btn roboto" htmlFor="file-upload">
+          {/* Apply .btn-glass here */}
+          <label
+            className="btn btn-glass roboto"
+            htmlFor="file-upload"
+          >
             Upload Image
           </label>
           <input
@@ -248,10 +252,11 @@ function App() {
           />
           {finalUrl && (
             <>
+              {/* Apply .btn-glass here (keep icon-btn) */}
               <a
                 href={finalUrl}
                 download="monomorph.png"
-                className="btn icon-btn"
+                className="btn icon-btn btn-glass"
               >
                 <img
                   width="24"
@@ -260,14 +265,15 @@ function App() {
                   alt="download"
                 />
               </a>
+              {/* Apply .btn-glass-red here */}
               <button
                 onClick={handleClose}
-                className="btn delete-btn"
+                className="btn btn-glass-red"
               >
                 <img
                   width="24"
                   height="24"
-                  src="https://img.icons8.com/material-rounded/24/delete-sign.png"
+                  src="https://img.icons8.com/material-rounded/ffffff/24/delete-sign.png"
                   alt="delete"
                 />
               </button>
