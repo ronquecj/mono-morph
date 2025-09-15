@@ -1,0 +1,306 @@
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: #000;
+  color: white;
+  font-family: sans-serif;
+  padding: 40px;
+  box-sizing: border-box;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px);
+  background-size: 20px 20px;
+}
+
+.glow-big {
+  position: absolute;
+  top: 50%;
+  right: 20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle,
+      rgba(255, 255, 255, 0.15) 0%,
+      transparent 70%);
+  filter: blur(150px);
+  transform: translate(50%, -50%);
+  pointer-events: none;
+}
+
+.glow-small {
+  position: absolute;
+  top: 30%;
+  right: 25%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle,
+      rgba(255, 255, 255, 0.25) 0%,
+      transparent 70%);
+  filter: blur(80px);
+  transform: translate(50%, -50%);
+  pointer-events: none;
+}
+
+.glow-cream-big {
+  position: absolute;
+  bottom: 10%;
+  left: 15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle,
+      rgba(255, 253, 208, 0.25) 0%,
+      transparent 70%);
+  filter: blur(120px);
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+.glow-cream-small {
+  position: absolute;
+  top: 20%;
+  left: 30%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle,
+      rgba(255, 253, 208, 0.15) 0%,
+      transparent 70%);
+  filter: blur(90px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: overlay;
+  opacity: 0.12;
+  background-image: repeating-radial-gradient(circle,
+      rgba(255, 255, 255, 0.12) 0,
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px,
+      transparent 100%);
+  background-size: 3px 3px;
+  animation: grainMove 1s steps(10) infinite;
+}
+
+@keyframes grainMove {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-2%, -2%);
+  }
+
+  20% {
+    transform: translate(-1%, 2%);
+  }
+
+  30% {
+    transform: translate(2%, -1%);
+  }
+
+  40% {
+    transform: translate(1%, 1%);
+  }
+
+  50% {
+    transform: translate(-2%, 1%);
+  }
+
+  60% {
+    transform: translate(1%, -2%);
+  }
+
+  70% {
+    transform: translate(3%, 1%);
+  }
+
+  80% {
+    transform: translate(-1%, -3%);
+  }
+
+  90% {
+    transform: translate(2%, 2%);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 3;
+}
+
+.title {
+  font-size: 80px;
+  font-weight: 400;
+  letter-spacing: -3px;
+  text-align: center;
+  width: 100%;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  font-weight: 500;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #222, #111);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #333, #222);
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.2);
+}
+
+.icon-btn img {
+  filter: invert(1);
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.2);
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #ff6666, #cc0000);
+  box-shadow: 0 0 18px rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.border-container {
+  padding: 4px;
+  border-radius: 24px;
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(200, 200, 200, 0.1));
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.15),
+    0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+
+.border-container::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: solid 1px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+  transition: all 0.4s ease;
+}
+
+.border-container::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 24px;
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.85),
+      rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.25);
+  transition: all 0.4s ease;
+}
+
+.preview-box {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 600px;
+  height: 600px;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.preview-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.lens {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  background-clip: content-box;
+  z-index: 10;
+}
+
+.border-container:hover {
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.45),
+    0 0 90px rgba(255, 255, 255, 0.35),
+    0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+
+.border-container:hover::before {
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.6),
+    0 6px 40px rgba(255, 255, 255, 0.35);
+}
+
+.border-container:hover .preview-box {
+  filter: brightness(1.12) contrast(1.08);
+}
+
+.border-container:hover .preview-box img {
+  filter: brightness(1.15) contrast(1.1);
+}
+
+.hide-cursor {
+  cursor: none;
+}
